@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Unknown Caller V1</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <strong>UNKNOWN CALLER</strong>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#story">Story</a>
+            <a href="#results">Results</a>
+        </nav>
+
+        <span>☎</span>
+
+    </header>
+
+    <main>
+
+        <section id="home" class="hero">
+
+            <div>
+
+                <p class="red">UNKNOWN CALLER / V1</p>
+
+                <h1>
+                    HAPPY<br>
+                    BIRTHDAY<br>
+                    BENJI.
+                </h1>
+
+                <p>
+                    Benji has his entire week planned out.
+                    Tonight doesn't go according to plan.
+                    This time, you decide what happens.
+                </p>
+
+                <button id="start">
+                    START STORY
+                </button>
+
+            </div>
+
+            <div class="visual" data-image="bedroom">
+                BENJI'S BEDROOM
+            </div>
+
+        </section>
+
+
+        <section id="story" hidden>
+
+            <p class="red" id="location"></p>
+
+            <h2 id="heading"></h2>
+
+            <div class="layout">
+
+                <div id="sceneImage" class="visual"></div>
+
+                <div>
+
+                    <p id="progress"></p>
+
+                    <h3 id="speaker"></h3>
+
+                    <p id="line" aria-live="polite"></p>
+
+                    <div id="choices"></div>
+
+                    <p id="feedback" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+
+            <aside>
+
+                <h3>
+                    EVIDENCE
+                    <span id="count">0 / 5</span>
+                </h3>
+
+                <div id="clues"></div>
+
+            </aside>
+
+        </section>
+
+
+        <section id="results" hidden>
+
+            <p class="red">AFTER THE STORY</p>
+
+            <h2 id="ending"></h2>
+
+            <p id="summary"></p>
+
+            <div id="endingImage" class="visual"></div>
+
+            <div class="stats">
+
+                <article>
+
+                    <h3 id="decisionCount"></h3>
+
+                    Decisions made
+
+                </article>
+
+                <article>
+
+                    <h3 id="clueCount"></h3>
+
+                    Clues discovered
+
+                </article>
+
+                <article>
+
+                    <h3 id="runs"></h3>
+
+                    Completed playthroughs
+
+                </article>
+
+            </div>
+
+
+            <h3>YOUR DECISIONS</h3>
+
+            <ol id="history"></ol>
+
+
+            <h3>ENDING DISTRIBUTION · THIS BROWSER</h3>
+
+            <div id="chart"></div>
+
+
+            <button id="restart">
+                RESTART STORY
+            </button>
+
+            <button id="clear">
+                CLEAR SAVED DATA
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        UNKNOWN CALLER
+
+        <span>Josh Rocha</span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
