@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,9 +6,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Unknown Caller V1</title>
+    <title>Unknown Caller</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script defer src="script.js"></script>
 </head>
 
 <body>
@@ -18,8 +22,8 @@
 
         <nav>
             <a href="#home">Home</a>
-            <a href="#story">Story</a>
-            <a href="#results">Results</a>
+            <a href="#story" id="storyLink">Story</a>
+            <a href="#results" id="resultsLink">Results</a>
         </nav>
 
         <span>☎</span>
@@ -32,7 +36,7 @@
 
             <div>
 
-                <p class="red">UNKNOWN CALLER / V1</p>
+                <p class="red">AN INTERACTIVE THRILLER</p>
 
                 <h1>
                     HAPPY<br>
@@ -46,24 +50,40 @@
                     This time, you decide what happens.
                 </p>
 
-                <button id="start">
-                    START STORY
-                </button>
+                <p>
+                    Every decision has a consequence.
+                    Who you trust, what you discover,
+                    and how far you're willing to go
+                    will determine how the night ends.
+                </p>
+
+                <button id="start">START STORY</button>
+
+                <p class="mysteryText">
+                    Not everything is what it seems.
+                </p>
+
+                <p id="homeProgress" hidden></p>
 
             </div>
 
-            <div class="visual" data-image="bedroom">
-                BENJI'S BEDROOM
-            </div>
+            <div class="visual" id="heroImage"></div>
 
         </section>
 
-
         <section id="story" hidden>
 
-            <p class="red" id="location"></p>
+            <p class="red" id="chapter"></p>
+
+            <div class="chapterProgress" hidden>
+                <div id="chapterFill"></div>
+            </div>
+
+            <p id="location"></p>
 
             <h2 id="heading"></h2>
+
+            <div id="meters" class="stats"></div>
 
             <div class="layout">
 
@@ -71,7 +91,7 @@
 
                 <div>
 
-                    <p id="progress"></p>
+                    <p class="red" id="progress"></p>
 
                     <h3 id="speaker"></h3>
 
@@ -79,7 +99,9 @@
 
                     <div id="choices"></div>
 
-                    <p id="feedback" aria-live="polite"></p>
+                    <div id="feedback" aria-live="polite" hidden></div>
+
+                    <button id="next" hidden>CONTINUE</button>
 
                 </div>
 
@@ -87,21 +109,38 @@
 
             <aside>
 
-                <h3>
-                    EVIDENCE
-                    <span id="count">0 / 5</span>
-                </h3>
+                <h3>INVESTIGATION BOARD</h3>
 
-                <div id="clues"></div>
+                <p>
+                    Evidence helps you connect the mysterious
+                    events to the identity of the caller.
+                    Collecting clues can unlock new decisions.
+                </p>
+
+                <p id="count"></p>
+
+                <div id="clues" class="evidence"></div>
+
+            </aside>
+
+            <aside>
+
+                <h3>INVENTORY</h3>
+
+                <p>
+                    Items can unlock additional actions
+                    throughout the story.
+                </p>
+
+                <div id="inventory"></div>
 
             </aside>
 
         </section>
 
-
         <section id="results" hidden>
 
-            <p class="red">AFTER THE STORY</p>
+            <p class="red">YOUR CASE REPORT</p>
 
             <h2 id="ending"></h2>
 
@@ -109,57 +148,110 @@
 
             <div id="endingImage" class="visual"></div>
 
-            <div class="stats">
+            <div id="stats" class="stats"></div>
+
+            <article class="profileCard">
+
+                <p class="red">YOUR PLAYSTYLE</p>
+
+                <h2 id="personality"></h2>
+
+                <p id="profileText"></p>
+
+            </article>
+
+            <div class="chartGrid">
 
                 <article>
 
-                    <h3 id="decisionCount"></h3>
+                    <h3>YOUR DECISION PROFILE</h3>
 
-                    Decisions made
+                    <p>
+                        How you balanced risk,
+                        investigation and trust.
+                    </p>
+
+                    <div class="plot">
+                        <canvas id="radar"></canvas>
+                    </div>
+
+                    <p id="scoreSummary"></p>
 
                 </article>
 
                 <article>
 
-                    <h3 id="clueCount"></h3>
+                    <h3>ENDING DISTRIBUTION</h3>
 
-                    Clues discovered
+                    <p id="scope">
+                        Completed playthroughs in this browser.
+                    </p>
+
+                    <div class="plot">
+                        <canvas id="donut"></canvas>
+                    </div>
+
+                    <div id="distribution"></div>
 
                 </article>
 
-                <article>
+                <article class="wide">
 
-                    <h3 id="runs"></h3>
+                    <h3>YOUR DECISION JOURNEY</h3>
 
-                    Completed playthroughs
+                    <p>
+                        See how your decisions changed your
+                        risk, investigation and trust over time.
+                    </p>
+
+                    <div class="plot">
+                        <canvas id="journey"></canvas>
+                    </div>
 
                 </article>
 
             </div>
 
+            <aside>
 
-            <h3>YOUR DECISIONS</h3>
+                <h3>YOUR STORY PATH</h3>
 
-            <ol id="history"></ol>
+                <p>
+                    The highlighted route shows the decisions
+                    you made and the alternatives you left behind.
+                </p>
 
+                <div id="decisionMap"></div>
 
-            <h3>ENDING DISTRIBUTION · THIS BROWSER</h3>
+            </aside>
 
-            <div id="chart"></div>
+            <aside>
 
+                <h3>DISCOVERED EVIDENCE</h3>
 
-            <button id="restart">
-                RESTART STORY
-            </button>
+                <div id="finalClues" class="evidence"></div>
 
-            <button id="clear">
-                CLEAR SAVED DATA
-            </button>
+            </aside>
+
+            <aside>
+
+                <h3>YOUR ENDING COLLECTION</h3>
+
+                <p id="endingProgress"></p>
+
+                <div id="endingCollection"></div>
+
+            </aside>
+
+            <p class="mysteryText">
+                What would happen if you made a different decision?
+            </p>
+
+            <button id="restart">PLAY AGAIN</button>
 
         </section>
 
     </main>
-
 
     <footer>
 
@@ -168,9 +260,6 @@
         <span>Josh Rocha</span>
 
     </footer>
-
-
-    <script src="script.js"></script>
 
 </body>
 

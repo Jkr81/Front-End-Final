@@ -1,9 +1,11 @@
+
 * {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -11,16 +13,17 @@ body {
     background: #0b0b0b;
     color: white;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
     line-height: 1.6;
 }
 
-
+[hidden] {
+    display: none !important;
+}
 
 header {
     position: sticky;
     top: 0;
-    z-index: 2;
+    z-index: 10;
     background: #000;
     border-bottom: 1px solid #333;
     display: flex;
@@ -50,27 +53,31 @@ a:hover {
     color: #e04444;
 }
 
-
-
 section {
     padding: 60px 7%;
-    scroll-margin-top: 80px;
+    scroll-margin-top: 10px;
     min-height: 85vh;
 }
 
-section[hidden] {
-    display: none;
+#home {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    min-height: calc(100svh - 150px);
 }
 
 h1 {
-    font-size: clamp(3.2rem, 8vw, 6rem);
-    line-height: .95;
-    margin: 20px 0;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    line-height: 1;
+    margin: 20px 0 30px;
 }
 
 h2 {
     font-size: clamp(2rem, 5vw, 3rem);
     line-height: 1.1;
+}
+
+h3 {
+    letter-spacing: .5px;
 }
 
 p {
@@ -79,27 +86,29 @@ p {
 
 .red {
     letter-spacing: 2px;
+    font-size: .85rem;
+    font-weight: bold;
 }
-
-
 
 .hero,
 .layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 50px;
+    gap: 45px;
     align-items: center;
+}
+
+.hero > div,
+.layout > div {
+    min-width: 0;
 }
 
 .visual {
     min-height: 380px;
-    background: linear-gradient(135deg, #222, #080808);
+    background: #171717;
     border: 1px solid #333;
     display: grid;
     place-items: center;
-    text-align: center;
-    letter-spacing: 4px;
-    color: #aaa;
     position: relative;
     overflow: hidden;
 }
@@ -112,11 +121,24 @@ p {
     filter: grayscale(100%);
 }
 
+.hero .visual {
+    min-height: 520px;
+}
+
 #story {
     background: #111;
 }
 
+.mysteryText {
+    color: #999;
+    font-size: .9rem;
+    font-style: italic;
+    margin-top: 20px;
+}
 
+#start {
+    margin-top: 22px;
+}
 
 button {
     padding: 14px 24px;
@@ -126,6 +148,7 @@ button {
     cursor: pointer;
     margin: 8px 8px 8px 0;
     font: inherit;
+    transition: background .2s, border-color .2s;
 }
 
 button:hover {
@@ -138,37 +161,76 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
 #choices button {
     display: block;
     width: 100%;
     text-align: left;
+    background: #202020;
+    border: 1px solid #444;
+    padding: 18px;
+    margin-bottom: 12px;
 }
 
+#choices button:hover:not(:disabled) {
+    background: #321818;
+    border-color: #e04444;
+}
+
+#choices button.selected {
+    border-color: #e04444;
+    background: #351919;
+    opacity: 1;
+}
+
+#choices small {
+    display: block;
+    margin-top: 8px;
+    font-size: .78rem;
+}
+
+.risk {
+    color: #ff9696;
+}
+
+.reward {
+    color: #9ee3b4;
+}
+
+.chapterProgress {
+    display: none;
+}
+
+.meter {
+    height: 6px;
+    background: #333;
+    overflow: hidden;
+}
+
+.meter span {
+    display: block;
+    height: 100%;
+    transition: width .4s;
+}
 
 aside,
 article {
     background: #151515;
     border-top: 3px solid #a00000;
-    padding: 20px;
+    padding: 24px;
     margin-top: 25px;
+    min-width: 0;
 }
-
-#clues {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.clue {
-    border: 1px solid #555;
-    padding: 8px 12px;
-}
-
 
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
+    margin-bottom: 30px;
 }
 
 .stats h3 {
@@ -176,12 +238,211 @@ article {
     margin: 0;
 }
 
-.bar {
-    height: 14px;
-    background: #b00000;
-    margin: 5px 0 18px;
+.stats p {
+    margin: 4px 0 12px;
+    font-size: .8rem;
 }
 
+.evidence {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.clue {
+    background: #1c1c1c;
+    border: 1px solid #444;
+    padding: 16px;
+    min-width: 0;
+}
+
+.clue img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.clue h4 {
+    margin: 12px 0 8px;
+}
+
+.clue p {
+    font-size: .85rem;
+    margin: 8px 0;
+}
+
+.clue small {
+    display: block;
+    color: #9ee3b4;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.clueMeaning {
+    border-top: 1px solid #444;
+    padding-top: 10px;
+}
+
+.emptyState {
+    grid-column: 1 / -1;
+    color: #999;
+    font-size: .9rem;
+    padding: 18px;
+    border: 1px dashed #444;
+    margin: 0;
+}
+
+#inventory {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.inventoryItem {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #444;
+    padding: 15px;
+    max-width: 500px;
+}
+
+.inventoryItem img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+#feedback {
+    background: #1c1c1c;
+    border-left: 3px solid #e04444;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+#feedback p {
+    margin: 8px 0;
+}
+
+#feedback strong {
+    color: #e04444;
+}
+
+.profileCard {
+    background: linear-gradient(135deg, #291313, #151515);
+    padding: 30px;
+}
+
+.chartGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.plot {
+    position: relative;
+    height: 300px;
+}
+
+.legendRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #333;
+    padding: 10px 0;
+    font-size: .85rem;
+}
+
+.legendRow i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+}
+
+.pathStep {
+    position: relative;
+    border-left: 2px solid #a00000;
+    padding: 10px 0 25px 25px;
+    margin-left: 10px;
+}
+
+.pathStep::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #e04444;
+    border: 3px solid #151515;
+    border-radius: 50%;
+    left: -10px;
+    top: 16px;
+}
+
+.pathStep h4 {
+    margin: 0 0 10px;
+}
+
+.pathOptions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+}
+
+.pathOption {
+    border: 1px dashed #555;
+    padding: 12px;
+    color: #999;
+    font-size: .85rem;
+}
+
+.pathOption.chosen {
+    background: #301717;
+    border: 1px solid #e04444;
+    color: white;
+}
+
+.pathStep small {
+    color: #aaa;
+}
+
+#endingCollection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.endingCard {
+    background: #202020;
+    border: 1px solid #444;
+    padding: 16px;
+}
+
+.endingCard img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.endingCard h4 {
+    margin: 10px 0;
+}
+
+.endingCard.current {
+    border-color: #e04444;
+}
+
+.endingCard small {
+    color: #9ee3b4;
+}
 
 footer {
     display: flex;
@@ -190,18 +451,32 @@ footer {
     background: black;
 }
 
-
-@media (max-width: 750px) {
+@media (max-width: 850px) {
 
     .hero,
     .layout,
-    .stats {
+    .chartGrid {
         grid-template-columns: 1fr;
         gap: 20px;
     }
 
+    #home {
+        padding-top: 45px;
+        padding-bottom: 50px;
+    }
+
+    h1 {
+        font-size: clamp(2.8rem, 10vw, 5rem);
+    }
+
+    .hero .visual,
     .visual {
-        min-height: 260px;
+        min-height: 280px;
+    }
+
+    .evidence,
+    #endingCollection {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     header {
@@ -210,6 +485,60 @@ footer {
 
     nav {
         gap: 15px;
+    }
+
+    section {
+        padding: 35px 5%;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stats article {
+        padding: 12px;
+    }
+
+    .stats h3 {
+        font-size: 1.5rem;
+    }
+
+    .plot {
+        height: 260px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    html {
+        scroll-padding-top: 125px;
+    }
+
+    .evidence,
+    #endingCollection {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    aside,
+    article {
+        padding: 16px;
+    }
+
+    header {
+        padding: 14px 5%;
+    }
+
+    header strong {
+        font-size: .85rem;
+    }
+
+    nav {
+        font-size: .85rem;
     }
 
 }
