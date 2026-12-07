@@ -49,7 +49,7 @@ app.get("/api/health", async (req, res) => {
     });
 });
 
-app.post("/api/playthroughs", async (req, res) => {
+app.post("/api/playthroughs", async (req, res) => {supabase.from("playthroughs").insert(
     const {
         ending,
         decisions,
